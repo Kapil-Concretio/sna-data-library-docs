@@ -1,0 +1,605 @@
+/**
+ * SNA Data Library - School Nutrition Association Branding
+ * Based on https://schoolnutrition.org/
+ */
+
+/* Import Red Hat Display font */
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap');
+
+/* SNA Brand Colors */
+:root {
+  /* Primary - Deep Red */
+  --sna-red: #D71E30;
+  --sna-red-dark: #B81A28;
+  --sna-red-light: #E54352;
+
+  /* Secondary - Deep Purple/Plum */
+  --sna-purple: #380734;
+  --sna-purple-light: #5C0A55;
+  --sna-purple-dark: #2A0527;
+
+  /* Accent - Green */
+  --sna-green: #1A8920;
+  --sna-green-light: #5DC062;
+  --sna-green-dark: #146A19;
+
+  /* Neutrals */
+  --sna-text: #453E51;
+  --sna-text-light: rgba(69, 62, 81, 0.7);
+  --sna-white: #FFFFFF;
+  --sna-grey-light: #F5F4F5;
+
+  /* Infima overrides */
+  --ifm-color-primary: #D71E30;
+  --ifm-color-primary-dark: #B81A28;
+  --ifm-color-primary-darker: #A31724;
+  --ifm-color-primary-darkest: #7A111B;
+  --ifm-color-primary-light: #E54352;
+  --ifm-color-primary-lighter: #EA5F6C;
+  --ifm-color-primary-lightest: #F29099;
+
+  /* Typography */
+  --ifm-font-family-base: 'Red Hat Display', system-ui, -apple-system, sans-serif;
+  --ifm-heading-font-family: 'Red Hat Display', system-ui, -apple-system, sans-serif;
+  --ifm-font-color-base: var(--sna-text);
+  --ifm-heading-color: var(--sna-purple);
+  --ifm-heading-font-weight: 700;
+
+  /* Links */
+  --ifm-link-color: var(--sna-red);
+  --ifm-link-hover-color: var(--sna-red-dark);
+
+  /* Code */
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(215, 30, 48, 0.1);
+
+  /* Navbar */
+  --ifm-navbar-background-color: var(--sna-purple);
+  --ifm-navbar-link-color: var(--sna-white);
+  --ifm-navbar-link-hover-color: var(--sna-green-light);
+
+  /* Footer */
+  --ifm-footer-background-color: var(--sna-purple-dark);
+  --ifm-footer-color: rgba(255, 255, 255, 0.9);
+  --ifm-footer-link-color: var(--sna-white);
+  --ifm-footer-link-hover-color: var(--sna-green-light);
+
+  /* Buttons */
+  --ifm-button-border-radius: 4px;
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] {
+  --ifm-color-primary: #E54352;
+  --ifm-color-primary-dark: #D71E30;
+  --ifm-color-primary-darker: #B81A28;
+  --ifm-color-primary-darkest: #A31724;
+  --ifm-color-primary-light: #EA5F6C;
+  --ifm-color-primary-lighter: #F29099;
+  --ifm-color-primary-lightest: #F8B8BE;
+
+  --ifm-background-color: #1a1a1a;
+  --ifm-font-color-base: rgba(255, 255, 255, 0.9);
+  --ifm-heading-color: var(--sna-white);
+
+  --docusaurus-highlighted-code-line-bg: rgba(215, 30, 48, 0.2);
+}
+
+/* ============================================
+   NAVBAR STYLING
+   ============================================ */
+
+.navbar {
+  background: linear-gradient(135deg, var(--sna-purple-dark) 0%, var(--sna-purple) 100%);
+  box-shadow: 0 2px 8px rgba(56, 7, 52, 0.3);
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--sna-white) !important;
+}
+
+.navbar__link {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--sna-green-light) !important;
+}
+
+.navbar__link--active {
+  color: var(--sna-green-light) !important;
+}
+
+/* ============================================
+   HERO/HEADER STYLING
+   ============================================ */
+
+.hero {
+  background: linear-gradient(135deg, var(--sna-purple-dark) 0%, var(--sna-purple-light) 100%);
+  padding: 4rem 0;
+}
+
+.hero__title {
+  color: var(--sna-white);
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.hero__subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+}
+
+/* ============================================
+   SECTION HEADING MARKERS (Red + Green squares)
+   ============================================ */
+
+.markdown h2::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--sna-red);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.markdown h2::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--sna-green);
+  margin-left: 0;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.button--primary {
+  background-color: var(--sna-red);
+  border-color: var(--sna-red);
+  color: var(--sna-white);
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.button--primary:hover {
+  background-color: var(--sna-red-dark);
+  border-color: var(--sna-red-dark);
+  color: var(--sna-white);
+}
+
+.button--secondary {
+  background-color: transparent;
+  border: 2px solid var(--sna-green);
+  color: var(--sna-green);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.button--secondary:hover {
+  background-color: var(--sna-green);
+  color: var(--sna-white);
+}
+
+/* ============================================
+   SIDEBAR STYLING
+   ============================================ */
+
+.menu__link {
+  font-weight: 500;
+  color: var(--sna-text);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.menu__link:hover {
+  background-color: var(--sna-grey-light);
+  color: var(--sna-red);
+}
+
+.menu__link--active {
+  background-color: rgba(215, 30, 48, 0.1) !important;
+  color: var(--sna-red) !important;
+  font-weight: 600;
+  border-left: 3px solid var(--sna-red);
+}
+
+.menu__list-item-collapsible:hover {
+  background-color: var(--sna-grey-light);
+}
+
+/* ============================================
+   FOOTER STYLING
+   ============================================ */
+
+.footer {
+  background: linear-gradient(135deg, var(--sna-purple) 0%, var(--sna-purple-dark) 100%);
+}
+
+.footer__title {
+  color: var(--sna-white);
+  font-weight: 700;
+}
+
+.footer__link-item {
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.2s ease;
+}
+
+.footer__link-item:hover {
+  color: var(--sna-green-light);
+}
+
+.footer__copyright {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   TABLE STYLING
+   ============================================ */
+
+.mapping-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.mapping-table th,
+.mapping-table td {
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.mapping-table th {
+  background: linear-gradient(135deg, var(--sna-purple) 0%, var(--sna-purple-light) 100%);
+  color: var(--sna-white);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.mapping-table tr:nth-child(even) {
+  background-color: var(--sna-grey-light);
+}
+
+.mapping-table tr:hover {
+  background-color: rgba(215, 30, 48, 0.05);
+}
+
+/* Standard Docusaurus tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table th {
+  background: linear-gradient(135deg, var(--sna-purple) 0%, var(--sna-purple-light) 100%);
+  color: var(--sna-white) !important;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background-color: var(--sna-grey-light);
+}
+
+/* ============================================
+   TYPE BADGES
+   ============================================ */
+
+.type-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.type-badge--standard {
+  background-color: #e5e7eb;
+  color: var(--sna-text);
+}
+
+.type-badge--lookup {
+  background-color: rgba(215, 30, 48, 0.1);
+  color: var(--sna-red);
+  border: 1px solid rgba(215, 30, 48, 0.3);
+}
+
+.type-badge--virtual {
+  background-color: rgba(92, 10, 85, 0.1);
+  color: var(--sna-purple-light);
+  border: 1px solid rgba(92, 10, 85, 0.3);
+}
+
+.type-badge--self-lookup {
+  background-color: rgba(26, 137, 32, 0.1);
+  color: var(--sna-green);
+  border: 1px solid rgba(26, 137, 32, 0.3);
+}
+
+/* ============================================
+   TRANSFORM BADGES
+   ============================================ */
+
+.transform-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background-color: rgba(26, 137, 32, 0.1);
+  color: var(--sna-green);
+  border: 1px solid rgba(26, 137, 32, 0.3);
+}
+
+/* ============================================
+   PHASE BADGE
+   ============================================ */
+
+.phase-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background-color: rgba(215, 30, 48, 0.1);
+  color: var(--sna-red);
+  border: 1px solid rgba(215, 30, 48, 0.3);
+}
+
+/* ============================================
+   ERROR CARDS (Failed Records Review)
+   ============================================ */
+
+.error-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  background-color: var(--sna-white);
+  transition: box-shadow 0.2s ease;
+}
+
+.error-card:hover {
+  box-shadow: 0 4px 12px rgba(56, 7, 52, 0.1);
+}
+
+.error-card--high {
+  border-left: 4px solid var(--sna-red);
+}
+
+.error-card--medium {
+  border-left: 4px solid #f59e0b;
+}
+
+.error-card--low {
+  border-left: 4px solid var(--sna-green);
+}
+
+/* ============================================
+   SEARCH & FILTERS
+   ============================================ */
+
+input[type="text"],
+select {
+  border: 2px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--sna-red);
+  box-shadow: 0 0 0 3px rgba(215, 30, 48, 0.1);
+}
+
+/* ============================================
+   MONOSPACE FOR FIELD NAMES
+   ============================================ */
+
+.field-name {
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 0.85rem;
+  background-color: var(--sna-grey-light);
+  padding: 0.125rem 0.375rem;
+  border-radius: 3px;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+
+pre {
+  border-radius: 8px;
+  border: 1px solid rgba(56, 7, 52, 0.1);
+}
+
+code {
+  background-color: rgba(56, 7, 52, 0.05);
+  border-radius: 4px;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.9em;
+}
+
+/* ============================================
+   ADMONITIONS (Notes, Tips, Warnings)
+   ============================================ */
+
+.alert--info {
+  --ifm-alert-background-color: rgba(26, 137, 32, 0.1);
+  --ifm-alert-border-color: var(--sna-green);
+  --ifm-alert-color: var(--sna-text);
+}
+
+.alert--warning {
+  --ifm-alert-background-color: rgba(245, 158, 11, 0.1);
+  --ifm-alert-border-color: #f59e0b;
+  --ifm-alert-color: var(--sna-text);
+}
+
+.alert--danger {
+  --ifm-alert-background-color: rgba(215, 30, 48, 0.1);
+  --ifm-alert-border-color: var(--sna-red);
+  --ifm-alert-color: var(--sna-text);
+}
+
+/* ============================================
+   MERMAID DIAGRAMS
+   ============================================ */
+
+.mermaid {
+  background-color: var(--sna-white);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+/* ============================================
+   TOC (Table of Contents)
+   ============================================ */
+
+.table-of-contents__link {
+  color: var(--sna-text-light);
+  transition: color 0.2s ease;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--sna-red);
+}
+
+/* ============================================
+   CARDS & CALLOUTS
+   ============================================ */
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: var(--sna-white);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(56, 7, 52, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   BREADCRUMBS
+   ============================================ */
+
+.breadcrumbs__link {
+  color: var(--sna-text-light);
+}
+
+.breadcrumbs__link:hover {
+  color: var(--sna-red);
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.pagination-nav__link {
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--sna-red);
+}
+
+.pagination-nav__sublabel {
+  color: var(--sna-text-light);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.pagination-nav__label {
+  color: var(--sna-purple);
+  font-weight: 600;
+}
+
+/* ============================================
+   SEARCH
+   ============================================ */
+
+.DocSearch-Button {
+  border-radius: 4px !important;
+}
+
+/* ============================================
+   CUSTOM HOMEPAGE STYLES
+   ============================================ */
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--sna-purple-dark) 0%, var(--sna-purple-light) 50%, var(--sna-purple) 100%);
+  color: var(--sna-white);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.feature-card {
+  background: var(--sna-white);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(56, 7, 52, 0.15);
+  border-color: var(--sna-red);
+}
+
+.feature-card h3 {
+  color: var(--sna-purple);
+  margin-top: 1rem;
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 996px) {
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .mapping-table {
+    font-size: 0.8rem;
+  }
+
+  .mapping-table th,
+  .mapping-table td {
+    padding: 0.5rem;
+  }
+}

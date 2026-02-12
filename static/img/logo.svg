@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#380734"/>
+      <stop offset="100%" style="stop-color:#5C0A55"/>
+    </linearGradient>
+  </defs>
+  <!-- Red square marker -->
+  <rect x="0" y="14" width="8" height="8" fill="#D71E30"/>
+  <!-- Green square marker -->
+  <rect x="10" y="14" width="8" height="8" fill="#1A8920"/>
+  <!-- SNA Text -->
+  <text x="24" y="26" font-family="Red Hat Display, Arial, sans-serif" font-size="18" font-weight="700" fill="#380734">SNA</text>
+  <!-- Data Library Text -->
+  <text x="58" y="26" font-family="Red Hat Display, Arial, sans-serif" font-size="12" font-weight="500" fill="#453E51">Data Library</text>
+</svg>
